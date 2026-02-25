@@ -20,3 +20,17 @@ jobs:
         with:
           name: cypress-rapport
           path: cypress/screenshots
+
+      - name: Notify Discord
+        if: always()
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        with:
+          args: |
+            **Build Cypress** sur `${{ github.repository }}`
+            - **Branche** : `${{ github.ref_name }}`
+            - **Commit** : `${{ github.sha }}`
+            - **Auteur** : ${{ github.actor }}
+            - **Statut** : ${{ job.status == 'success' && 'Succès' || 'Échec' }}
+            - **Lien** : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
